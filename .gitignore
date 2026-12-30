@@ -1,0 +1,28 @@
+# MATLAB autosaves, backups, and temporary files
+*.asv
+*.autosave
+*.m~
+*.txt~
+*~
+*.mex*
+matlab_crash_dump.*
+slprj/
+codegen/
+
+# Optional regenerated MATLAB figure binaries (PNGs are tracked)
+figures/*.fig
+
+# Local pipeline output
+/generated/
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local archives
+*.zip
