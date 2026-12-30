@@ -10,12 +10,12 @@ A MATLAB project that learns normal two-dimensional motion from trajectory measu
 
 The **Null Force Filter (NFF)** uses an Unmotivated Kalman Filter (UMKF) to predict position under a static motion model. Its innovation is the difference between the observed and predicted positions. The four-dimensional generalized state combines that residual with the filtered position.
 
-$$
+```math
 \mathbf{g}_k = [\hat{x}_{k\mid k},\, \hat{y}_{k\mid k},\, e_{x,k},\, e_{y,k}]^{\mathsf{T}},
 \qquad \mathbf{e}_k = \mathbf{z}_k - \hat{\mathbf{p}}_{k\mid k-1}.
-$$
+```
 
-Here $\mathbf{z}_k$ is the measured position and $\hat{\mathbf{p}}_{k\mid k-1}$ is the predicted position. The innovation retains information about motion that the static model leaves unexplained. The original experiments used process covariance $Q=0.2^2 I_4$ and measurement covariance $R=0.1 I_2$ in this stage.
+Here $`\mathbf{z}_k`$ is the measured position and $`\hat{\mathbf{p}}_{k\mid k-1}`$ is the predicted position. The innovation retains information about motion that the static model leaves unexplained. The original experiments used process covariance $`Q=0.2^2 I_4`$ and measurement covariance $`R=0.1 I_2`$ in this stage.
 
 ### Learning a switching motion model
 
@@ -68,7 +68,7 @@ The original parameter study compared candidate vocabulary sizes over five seede
 
 ### Detecting departures on follower test trajectory 10
 
-For each MJPF score, the original study pooled the samples after initialization across all 60 normal follower training trajectories. The threshold was the pooled sample mean plus three sample standard deviations, $\tau = \mu_{\mathrm{train}} + 3\sigma_{\mathrm{train}}$.
+For each MJPF score, the original study pooled the samples after initialization across all 60 normal follower training trajectories. The threshold was the pooled sample mean plus three sample standard deviations, $`\tau = \mu_{\mathrm{train}} + 3\sigma_{\mathrm{train}}`$.
 
 | Score | What it measures | Threshold | Test samples above threshold |
 | --- | --- | ---: | --- |
