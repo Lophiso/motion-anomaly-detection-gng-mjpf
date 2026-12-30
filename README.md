@@ -1,6 +1,6 @@
 # Motion Anomaly Detection with Growing Neural Gas and a Markov Jump Particle Filter
 
-A MATLAB course project that learns normal two-dimensional motion from trajectory measurements and identifies departures during testing. The problem is illustrated by a simulated follower moving toward an attractor. A follower can change how it moves through familiar regions while still producing small position corrections. The detector therefore examines both continuous motion and transitions between learned motion patterns.
+A MATLAB project that learns normal two-dimensional motion from trajectory measurements and identifies departures during testing. The problem is illustrated by a simulated follower moving toward an attractor. A follower can change how it moves through familiar regions while still producing small position corrections. The detector therefore examines both continuous motion and transitions between learned motion patterns.
 
 [Experimental results](#experimental-results) · [Getting started](#getting-started)
 
@@ -48,7 +48,7 @@ flowchart TB
 
 ## Dataset
 
-The *Cognitive Telecommunication Systems* practical exam supplied two simulated trajectory datasets. The training split contains 60 normal follower trajectories and one attractor trajectory. The test split contains 20 follower trajectories, including deviations from the training patterns, and one attractor trajectory. Each follower trajectory occupies one column in each position matrix. Trailing zero pairs mark the end of variable-length trajectories. [Training data](data/Training_Data.mat) · [Testing data](data/Testing_Data.mat)
+The project uses two simulated trajectory datasets representing follower–attractor motion. The training split contains 60 normal follower trajectories and one attractor trajectory. The test split contains 20 follower trajectories, including deviations from the training patterns, and one attractor trajectory. Each follower trajectory occupies one column in each position matrix. Trailing zero pairs mark the end of variable-length trajectories. [Training data](data/Training_Data.mat) · [Testing data](data/Testing_Data.mat)
 
 | Training split | Testing split |
 | :---: | :---: |
@@ -124,7 +124,9 @@ Use the entry point to keep generated files in the Git-ignored `generated/` dire
 
 ## Limitations
 
-The evaluation is a case study of a single test trajectory in one simulated scenario. The follower and attractor models are fitted independently. Thresholds are fixed from the training sample distributions. Full runs can vary because attractor noise and GNG initialization use random draws.
+The study modeled the follower and attractor separately. A joint interaction model and a comparison with self-organizing maps were outside the project’s scope. The report presents follower test trajectory 10 as a representative example for detailed analysis.
+
+Normal motion can also produce isolated threshold crossings. The report illustrates this with an early KLDA crossing on normal training trajectory 10 and emphasizes the timing and persistence of anomaly signals when interpreting crossings.
 
 ## Acknowledgments and references
 
